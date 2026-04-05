@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 300 700;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark neon glassmorphism palette */
+    --background: 0.09 0.018 264;
+    --foreground: 0.93 0.015 240;
+    --card: 0.13 0.022 264;
+    --card-foreground: 0.93 0.015 240;
+    --popover: 0.14 0.025 264;
+    --popover-foreground: 0.93 0.015 240;
+
+    /* Neon cyan as primary */
+    --primary: 0.82 0.18 198;
+    --primary-foreground: 0.08 0.02 264;
+
+    /* Muted navy secondary */
+    --secondary: 0.18 0.03 264;
+    --secondary-foreground: 0.93 0.015 240;
+
+    /* Subtle muted */
+    --muted: 0.16 0.025 264;
+    --muted-foreground: 0.6 0.04 240;
+
+    /* Neon purple accent */
+    --accent: 0.62 0.22 295;
+    --accent-foreground: 0.93 0.015 240;
+
+    /* Destructive / report red */
+    --destructive: 0.62 0.22 15;
+    --destructive-foreground: 0.93 0.015 240;
+
+    /* Glass borders */
+    --border: 0.93 0.015 240 / 10%;
+    --input: 0.93 0.015 240 / 12%;
+    --ring: 0.82 0.18 198;
+
+    /* Chart colors */
+    --chart-1: 0.82 0.18 198;
+    --chart-2: 0.62 0.22 295;
+    --chart-3: 0.72 0.18 240;
+    --chart-4: 0.62 0.22 15;
+    --chart-5: 0.72 0.2 160;
+
+    /* Sidebar */
+    --sidebar: 0.11 0.02 264;
+    --sidebar-foreground: 0.93 0.015 240;
+    --sidebar-primary: 0.82 0.18 198;
+    --sidebar-primary-foreground: 0.08 0.02 264;
+    --sidebar-accent: 0.16 0.025 264;
+    --sidebar-accent-foreground: 0.93 0.015 240;
+    --sidebar-border: 0.93 0.015 240 / 10%;
+    --sidebar-ring: 0.82 0.18 198;
+
+    /* Neon custom tokens */
+    --neon-cyan: 0.82 0.18 198;
+    --neon-cyan-bright: 0.88 0.2 195;
+    --neon-purple: 0.62 0.22 295;
+    --neon-purple-bright: 0.72 0.24 295;
+    --neon-pink: 0.66 0.24 330;
+    --neon-red: 0.62 0.22 15;
+
+    /* Glass fill */
+    --glass-bg: 0.13 0.022 264 / 60%;
+    --glass-bg-heavy: 0.13 0.022 264 / 80%;
+    --glass-border: 0.93 0.015 240 / 10%;
+    --glass-border-bright: 0.93 0.015 240 / 18%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: radial-gradient(
+        ellipse at 20% 10%,
+        oklch(0.12 0.04 264 / 80%) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at 80% 80%,
+        oklch(0.12 0.03 295 / 60%) 0%,
+        transparent 50%
+      ),
+      linear-gradient(
+        180deg,
+        oklch(0.09 0.018 264) 0%,
+        oklch(0.07 0.015 264) 100%
+      );
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  /* Glass card */
+  .glass {
+    background: oklch(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid oklch(var(--glass-border));
+  }
+
+  .glass-bright {
+    background: oklch(var(--glass-bg-heavy));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid oklch(var(--glass-border-bright));
+  }
+
+  /* Neon glows */
+  .glow-cyan {
+    box-shadow: 0 0 20px oklch(var(--neon-cyan) / 25%), 0 0 40px
+      oklch(var(--neon-cyan) / 10%);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px oklch(var(--neon-purple) / 25%), 0 0 40px
+      oklch(var(--neon-purple) / 10%);
+  }
+
+  .glow-cta {
+    box-shadow: 0 0 30px oklch(var(--neon-cyan) / 40%), 0 0 60px
+      oklch(var(--neon-purple) / 20%), 0 4px 20px oklch(var(--neon-cyan) / 25%);
+  }
+
+  .glow-card {
+    box-shadow: 0 0 0 1px oklch(var(--neon-cyan) / 15%), 0 4px 30px
+      oklch(0.08 0.02 264 / 80%);
+  }
+
+  /* Neon gradient text */
+  .text-neon-gradient {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--neon-cyan)),
+      oklch(var(--neon-purple))
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Gradient underline */
+  .neon-underline {
+    position: relative;
+  }
+  .neon-underline::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      oklch(var(--neon-cyan)),
+      oklch(var(--neon-purple))
+    );
+    border-radius: 2px;
+    box-shadow: 0 0 12px oklch(var(--neon-cyan) / 60%), 0 0 24px
+      oklch(var(--neon-purple) / 30%);
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.1 0.018 264);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.25 0.04 264);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--neon-cyan) / 50%);
+  }
+}
